@@ -1,0 +1,28 @@
+﻿@model DonutsVikets.Models.Pedido
+
+@{
+    ViewData["Title"] = "Finalizar Pedido";
+}
+
+<div class="text-center mb-4">
+    <h1 class="titulo-principal">Finalizar Pedido</h1>
+</div>
+
+<div class="card card-donut p-4 mb-4">
+    <h4>Resumo do Pedido</h4>
+    <p><strong>Data:</strong> @Model.DataPedido.ToString("dd/MM/yyyy")</p>
+    <p><strong>Status:</strong> @Model.Status</p>
+    <p><strong>Valor Total:</strong> R$ @(Model.Itens.Sum(i => i.Quantidade * i.PrecoUnitario).ToString("F2"))</p>
+    <ul>
+        @foreach (var item in Model.Itens)
+        {
+            <li>@item.Produto.Nome - @item.Quantidade x R$ @item.PrecoUnitario.ToString("F2")</li>
+        }
+    </ul>
+</div>
+
+<form asp-action="Pagar" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <button type="submit" class="btn btn-comprar">Pagar Agora</button>
+    <a asp-action="Index" class="btn btn-detalhes">Comprar Mais</a>
+</form>

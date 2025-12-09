@@ -1,0 +1,175 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - DonutsVikets3</title>
+
+    <!-- Fontes e CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/donuts-theme.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/DonutsVikets3.styles.css" asp-append-version="true" />
+
+    <style>
+        :root {
+            --rosa-fundo: #ffbcd9;
+            --azul-destaque: #5cb0ba;
+            --amarelo-suave: #fff2a7;
+            --rosa-profundo: #c74f7d;
+            --rosa-hover: #a8446d;
+            --marrom-claro: #7a2f4b;
+            --fonte-divertida: 'Cherry Bomb One', cursive;
+            --fonte-padrao: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--rosa-fundo);
+            font-family: var(--fonte-padrao);
+            margin: 0;
+        }
+
+        .navbar {
+            background-color: var(--amarelo-suave);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand {
+            font-family: var(--fonte-divertida);
+            font-size: 2rem;
+            color: var(--rosa-profundo) !important;
+        }
+
+        .nav-link {
+            color: var(--marrom-claro) !important;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+            .nav-link:hover {
+                color: var(--rosa-hover) !important;
+            }
+
+            .nav-link.btn {
+                background-color: var(--rosa-profundo);
+                color: #fff !important;
+                border-radius: 30px;
+                padding: 6px 16px;
+                margin-left: 10px;
+                transition: all 0.3s ease;
+            }
+
+                .nav-link.btn:hover {
+                    background-color: var(--rosa-hover);
+                    transform: scale(1.05);
+                }
+
+        main.home-content {
+            background: linear-gradient(135deg, var(--azul-destaque), var(--rosa-fundo));
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.1);
+            min-height: 70vh;
+            color: #fff;
+        }
+
+            main.home-content h1,
+            main.home-content h2,
+            main.home-content p {
+                color: #fff;
+            }
+
+        footer {
+            background-color: var(--amarelo-suave);
+            color: var(--marrom-claro);
+            border-top: 2px solid var(--rosa-profundo);
+            text-align: center;
+            padding: 20px;
+        }
+
+            footer a {
+                color: var(--rosa-profundo);
+                text-decoration: none;
+                font-weight: 600;
+            }
+
+                footer a:hover {
+                    color: var(--rosa-hover);
+                }
+
+        @@media (max-width: 768px) {
+            .navbar-brand
+
+        {
+            font-size: 1.5rem;
+        }
+
+        .nav-link.btn {
+            margin-top: 10px;
+            display: block;
+        }
+
+        main.home-content {
+            padding: 20px;
+        }
+
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-light mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index">DonutsVikets3</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                        aria-controls="mainNavbar" aria-expanded="false" aria-label="Alternar navegação">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav me-auto mb-2 mb-sm-0">
+                        <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Produtos" asp-action="Index">Produtos</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Privacy">Privacy</a></li>
+                    </ul>
+                    <ul class="navbar-nav">
+                        @if (Context.Session.GetInt32("UsuarioId") != null)
+                        {
+                            <li class="nav-item">
+                                <span class="navbar-text">Olá, @Context.Session.GetString("UsuarioNome") (@Context.Session.GetString("TipoUsuario"))</span>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Usuarios" asp-action="Logout">Sair</a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link btn" asp-controller="Usuarios" asp-action="Login">Entrar</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link btn" asp-controller="Usuarios" asp-action="Register">Cadastrar</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container home-content">
+        @RenderBody()
+    </main>
+
+    <footer>
+        &copy; 2025 - DonutsVikets3 -
+        <a asp-controller="Home" asp-action="Privacy">Privacy</a>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

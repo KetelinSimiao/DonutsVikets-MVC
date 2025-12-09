@@ -1,0 +1,50 @@
+﻿@using DonutsVikets.Models
+@model IEnumerable<DonutsVikets.Models.Pedido>
+
+@{
+    ViewData["Title"] = "Meus Pedidos";
+}
+
+<div class="text-center mb-4">
+    <img src="/images/logo.png" alt="Donuts Vikets" style="height:60px;" />
+    <h1 class="titulo-principal">Meus Pedidos</h1>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.DataPedido)</th>
+            <th>@Html.DisplayNameFor(model => model.Status)</th>
+            <th>Usuário</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.DataPedido)</td>
+                <td>
+                    <span class="badge @(item.Status == "Pago" ? "bg-success" : "bg-warning")">
+                        @Html.DisplayFor(modelItem => item.Status)
+                    </span>
+                </td>
+
+                <td>@(item.Usuario != null ? item.Usuario.Email : "N/A")</td>
+
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-detalhes btn-sm">Detalhes</a>
+
+                    @if (item.Status == "Pendente")
+                    {
+                        <a asp-action="Pagar" asp-route-id="@item.Id" class="btn btn-comprar btn-sm">Pagar Agora</a>
+                    }
+                </td>
+            </tr>
+
+            // ❌ REMOVIDO: O bloco @foreach (var pedido in Pedido) duplicado e incorreto foi removido.
+            // ❌ REMOVIDO: O botão com sintaxe Blazor (@onclick) foi removido, pois o Tag Helper acima já faz o trabalho.
+
+        }
+    </tbody>
+</table>
